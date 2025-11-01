@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Hallo </title>
+  <link rel="stylesheet" href="bulma.min.css" />
+  <style>
+    #buka{
+      transition:1s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }#buka.open{
+      animation: opened 1s forwards;
+      
+    } @keyframes opened{
+      to{
+        opacity: 1;
+        transform: translateY(-30px);
+      }
+    }
+    #kado{
+      transform-style: preserve-3d;
+      transition: 0.5s transform;
+      
+    }#kado:hover{
+      transform: rotateX(15deg) rotateY(15deg);
+    }
+    #btn.aktif{
+      transition: 1s ease-in-out;
+      animation:fade 1s forwards;
+    }
+    @keyframes fade{
+      0%{
+        opacity: 1;
+        transform: translateY(0);
+      }
+      50%{
+        transform:translateY(-30px);
+       opacity: 0.5;
+      }
+      75%{
+        transform: translateY(-45px): 
+        opacity: 0.25;
+      }
+      99%{
+        transform:translateY(-50px);
+        opacity:0;
+      }
+      100%{
+        display:none;
+      }
+    }
+    .love{
+      position:absolute;
+      bottom:0;
+      left:10%;
+      font-size: 2rem;
+      animation: floatup 2s ease-out infinite;
+      opacity: 0;
+    }
+     .loving {
+       position: absolute;
+       bottom: 0;
+       right:0;
+       font-size: 2rem;
+       animation: floatup 2s ease-out infinite;
+       opacity: 0;
+     }
+    @keyframes floatup{
+      0%{
+        transform:translate(-50%,0) scale(1);
+        
+      }
+      100%{
+        transform:translate(-50px,-150px) scale(1.5);
+        opacity:0;
+      }
+    }
+    #head.aktif{
+      animation: topi 1s forwards ease;
+    }
+    @keyframes topi{
+      to{
+        position: absolute;
+        top:20px;
+        left: 20px;
+      }
+    }
+      #tecon{
+      position:relative;
+      width:300px;
+      height:40px;
+      display:none;
+    }
+    #tecon.glap{
+      display: block;
+    }
+    #tecon span{
+      position:absolute;
+      opacity:0;
+      width:80%;
+      left:25%;
+      bottom:50px;
+      color:hotpink;
+      font-weight: bold;
+      animation:fadein 12s infinite;
+    }
+    #tecon span:nth-child(1){
+      animation-delay: 0s;
+    }
+     #tecon span:nth-child(2) {
+       animation-delay: 4s;
+     }
+      #tecon span:nth-child(3){
+        animation-delay: 8s;
+      }
+      @keyframes fadein{
+        0%{
+          opacity:0;
+          transform: translateY(20px);
+        }
+         10%{
+          opacity:1;
+          transform: translateY(0);
+         }
+        30% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        40% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        100%{
+          opacity: 0;
+        }
+      }
+    #selamat{
+      white-space: nowrap;
+      text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+      font-size: 0.75rem;
+      text-align: center;
+      margin-left:50px;
+      overflow: hidden;
+      opacity:0;
+    }
+    #selamat.give{
+      opacity:1;
+      animation:blink 3s  forwards,inner 12s ease infinite;
+    }
+    @keyframes inner{
+      0%{
+        content:"";
+      }
+      33%{
+        content:"Btw Selamat Ulang Tahun Ya ";
+      }
+    }
+    @keyframes blink{
+      from{
+        letter-spacing:-1;
+      to {
+        letter-spacing: 0.1;
+      }
+    }
+  
+  </style>
+</head>
+<body>
+  <div class="container">
+  <audio src="assets/lagu.mp3" id="lagu"></audio>
+  <div class="love">
+    <img src="assets/lope.gif" >
+  </div>
+  <div class="loving">
+     <img src="assets/lope.gif" >
+  </div>
+  <h6></h6>
+  <div class="columns has-centered" >
+    <div class="column">
+      <img src="assets/buka.png" id="buka" style="display: none; transition: all 1s ease; ">
+      <img src="assets/kado.png"  id="kado"/>
+      <center><button class="button is-danger is-large is-rounded px-auto has-text-light" onclick="getIn()" id="btn">Buka</button>
+    </div>
+    <div class="column is-full has-text-centered">
+      <h1 class="title has-text-danger is-size-5 has-text-centered has-text-weight-bold px-10" id="head">Coba Buka Kadomu</h1>
+      <div id="tecon">
+        <span>Maaf Aku Bingung Mau Kasih Apa hehehe</span>
+        <span>Btw Selamat Ulang Tahun Ya Rhei</span>
+        <span>Barakallah fikum </span>
+         <h1 id="selamat" class="has-text-black has-text-weight-bold "></h1>
+         <p id="border"></p>
+      </div>
+     
+      <p class="subtitle has-text-danger has-text-centered is-size-7 " style="margin-top-top: -50px;" id="sub">Ada Kejutan Lho..</p>
+      
+    </div>
+  </div>
+  <script>
+  function getIn(){
+    const lagu = document.getElementById("lagu");
+    const btn = document.getElementById("btn");
+    const buka = document.getElementById('buka')
+    const kado = document.getElementById('kado')
+    const selamat = document.getElementById('selamat')
+    const head = document.getElementById('head')
+    const sub = document.getElementById('sub')
+    const tecon = document.getElementById('tecon')
+    tecon.classList.toggle('glap')
+    const love = document.querySelector('.love')
+    const loving = document.querySelector('.loving')
+    love.style.opacity='1'
+    loving.style.opacity='1'
+    sub.innerText='By Dika RM'
+    setTimeout(()=>{
+      btn.style.display='none'
+    },1000)
+    btn.classList.toggle('aktif')
+    selamat.classList.toggle('give')
+    head.innerText='Selamat Ulang Tahun Rheina'
+    head.classList.toggle('aktif')
+    buka.style.display='block'
+    kado.style.display='none'
+    lagu.play();
+    buka.classList.toggle('open')
+  }
+  </script>
+  </div>
+</body>
+</html>
